@@ -1,0 +1,663 @@
+/* =====================================================================
+   CUSTOM CSS & FALLBACK LAYOUT (PALET 5 WARNA DOMINAN GELAP)
+   1. #100F52 (Very Dark Midnight Navy) -> Background utama halaman
+   2. #18166D (Deep Royal Indigo)      -> Background section alternatif
+   3. #14376A (Deep Ocean Blue)        -> Kartu, navbar, dan modal
+   4. #77A9C7 (Medium Slate Blue)      -> Teks sekunder & border halus
+   5. #A6D4E9 (Light Sky Blue)         -> Aksen utama, tombol, highlight
+===================================================================== */
+
+:root {
+  --bg-main: #100F52;
+  --bg-alt: #18166D;
+  --bg-card: #14376A;
+  --bg-card-hover: #194482;
+  --accent-slate: #77A9C7;
+  --accent-sky: #A6D4E9;
+  --accent-sky-hover: #C5E6F5;
+  --text-white: #F8FAFC;
+  --text-soft: #D6EAF5;
+  --border-soft: rgba(119, 169, 199, 0.28);
+  --border-strong: rgba(166, 212, 233, 0.55);
+  --shadow-card: 0 14px 34px rgba(5, 4, 30, 0.55);
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+}
+
+/* Reset & Fallback Dasar agar tetap 100% rapi meski tanpa CDN */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(24, 22, 109, 0.95) 0%, transparent 48%),
+    radial-gradient(circle at 88% 58%, rgba(20, 55, 106, 0.6) 0%, transparent 50%);
+  color: var(--text-white);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-white);
+  margin-top: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fallback Container jika Bootstrap belum aktif */
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.text-accent {
+  color: var(--accent-sky) !important;
+}
+
+.text-slate {
+  color: var(--accent-slate) !important;
+}
+
+.text-soft {
+  color: var(--text-soft) !important;
+}
+
+/* =====================================================================
+   1. NAVBAR BERSIH TANPA LOGO INISIAL
+===================================================================== */
+.navbar-custom {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: rgba(20, 55, 106, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0.85rem 0;
+  box-shadow: 0 8px 24px rgba(6, 5, 34, 0.45);
+}
+
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Daftar Menu Navigasi Horizontal (Tanpa Bullet List) */
+.nav-menu-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu-link {
+  display: inline-block;
+  color: var(--text-soft);
+  font-weight: 500;
+  font-size: 0.93rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 10px;
+  transition: all 0.22s ease;
+}
+
+.nav-menu-link:hover,
+.nav-menu-link.active {
+  background-color: rgba(166, 212, 233, 0.16);
+  color: var(--accent-sky);
+  font-weight: 600;
+}
+
+/* Pengalih 2 Bahasa (ID | EN) di Pojok Kanan */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.lang-btn.active {
+  background-color: var(--accent-sky);
+  color: #100F52;
+  box-shadow: 0 2px 10px rgba(166, 212, 233, 0.38);
+}
+
+/* =====================================================================
+   2. HERO SECTION (KIRI: pp.jpeg | KANAN: SELAMAT DATANG & NAMA)
+===================================================================== */
+.hero-section {
+  padding: 4.5rem 0 4.25rem;
+  background: linear-gradient(180deg, rgba(24, 22, 109, 0.72) 0%, rgba(16, 15, 82, 0) 100%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .hero-grid {
+    grid-template-columns: 340px 1fr;
+    gap: 3.5rem;
+  }
+}
+
+/* Bingkai Foto Profil pp.jpeg di Kiri Atas */
+.profile-frame {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-alt) 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card), 0 0 38px rgba(166, 212, 233, 0.14);
+}
+
+.profile-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: calc(var(--radius-xl) - 6px);
+  display: block;
+  background-color: var(--bg-main);
+}
+
+.profile-badge {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-white);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(5, 4, 30, 0.55);
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--accent-sky);
+  box-shadow: 0 0 0 4px rgba(166, 212, 233, 0.25);
+}
+
+/* Konten Sapaan Selamat Datang di Kanan Foto */
+.hero-content {
+  text-align: center;
+}
+
+@media (min-width: 992px) {
+  .hero-content {
+    text-align: left;
+  }
+}
+
+.welcome-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-card);
+  color: var(--accent-sky);
+  border: 1px solid var(--border-strong);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(90deg, #F8FAFC 0%, #A6D4E9 60%, #77A9C7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  justify-content: center;
+}
+
+@media (min-width: 992px) {
+  .hero-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* Tombol Aksen Utama & Sekunder */
+.btn-sky {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--accent-sky);
+  color: #100F52;
+  border: 1px solid var(--accent-sky);
+  font-weight: 700;
+  padding: 0.72rem 1.55rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(166, 212, 233, 0.22);
+}
+
+.btn-sky:hover {
+  background-color: var(--accent-sky-hover);
+  color: #100F52;
+  transform: translateY(-2px);
+}
+
+.btn-ocean {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--bg-card);
+  color: var(--text-white);
+  border: 1px solid var(--border-strong);
+  font-weight: 600;
+  padding: 0.72rem 1.55rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-ocean:hover {
+  background-color: var(--bg-card-hover);
+  color: var(--accent-sky);
+  border-color: var(--accent-sky);
+  transform: translateY(-2px);
+}
+
+/* =====================================================================
+   3. SECTION & KARTU UMUM (DEEP OCEAN BLUE #14376A & INDIGO #18166D)
+===================================================================== */
+.section-block {
+  padding: 4.25rem 0;
+}
+
+.section-indigo {
+  background-color: rgba(24, 22, 109, 0.55);
+  border-top: 1px solid rgba(119, 169, 199, 0.14);
+  border-bottom: 1px solid rgba(119, 169, 199, 0.14);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 2.75rem;
+}
+
+.section-badge {
+  display: inline-block;
+  background-color: var(--bg-card);
+  color: var(--accent-sky);
+  border: 1px solid var(--border-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.section-title {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+
+.card-dark {
+  background: linear-gradient(155deg, rgba(20, 55, 106, 0.95) 0%, rgba(24, 22, 109, 0.96) 100%);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card-dark:hover {
+  border-color: var(--border-strong);
+}
+
+/* =====================================================================
+   4. ABOUT ME (TENTANG SAYA - PELAJAR SMKN 1 BLITAR TJKT)
+===================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
+
+.info-box {
+  background-color: rgba(16, 15, 82, 0.72);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.icon-square {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 12px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-soft);
+  color: var(--accent-sky);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+/* =====================================================================
+   5. PROYEK (kasir.jpeg)
+===================================================================== */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .project-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.project-img-box {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  background-color: var(--bg-main);
+}
+
+.project-img-box img {
+  width: 100%;
+  height: auto;
+  max-height: 330px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.card-dark:hover .project-img-box img {
+  transform: scale(1.02);
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tech-badge {
+  background-color: var(--bg-main);
+  color: var(--accent-sky);
+  border: 1px solid var(--border-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+
+/* =====================================================================
+   6. SKILL SAYA (TANPA PERSENTASE PERSEN)
+===================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.skill-card {
+  background: linear-gradient(155deg, rgba(20, 55, 106, 0.9) 0%, rgba(24, 22, 109, 0.94) 100%);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 22px rgba(5, 4, 30, 0.4);
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-sky);
+  background: linear-gradient(155deg, rgba(25, 68, 130, 0.96) 0%, rgba(24, 22, 109, 0.98) 100%);
+}
+
+/* =====================================================================
+   7. SERTIFIKAT (sertif.jpeg & LIGHTBOX MODAL)
+===================================================================== */
+.cert-wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.cert-img-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-main);
+  cursor: pointer;
+}
+
+.cert-img-btn img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.cert-hover-layer {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 15, 82, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cert-img-btn:hover .cert-hover-layer {
+  opacity: 1;
+}
+
+.cert-img-btn:hover img {
+  transform: scale(1.02);
+}
+
+/* Custom Lightbox Modal (Berfungsi 100% dengan JS mandiri + Bootstrap) */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(8, 7, 42, 0.88);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.lightbox-overlay.open {
+  display: flex;
+}
+
+.lightbox-dialog {
+  width: 100%;
+  max-width: 860px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+.lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.lightbox-close {
+  background: var(--bg-main);
+  color: var(--accent-sky);
+  border: 1px solid var(--border-soft);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================================================
+   8. KONTAK (EMAIL & INSTAGRAM) & FOOTER
+===================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.contact-card {
+  padding: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-dark {
+  background-color: #0B0A3B;
+  border-top: 1px solid var(--border-soft);
+  padding: 2rem 0;
+  text-align: center;
+}

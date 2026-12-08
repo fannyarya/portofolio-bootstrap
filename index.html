@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- =====================================================================
+       META TAGS & KONFIGURASI DASAR DOKUMEN
+  ===================================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FANNY ARYA YUSUF — Portofolio TJKT & Web Developer</title>
+
+  <!-- =====================================================================
+       GOOGLE FONTS (INTER & PLUS JAKARTA SANS)
+  ===================================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- =====================================================================
+       BOOTSTRAP 5.3.3 CSS & BOOTSTRAP ICONS (TANPA ATRIBUT INTEGRITY)
+       Menghapus integrity="..." mencegah pemblokiran SRI di preview sandbox
+  ===================================================================== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- =====================================================================
+       CUSTOM STYLESHEET EKSTERNAL (style.css)
+       Dimuat setelah Bootstrap agar variabel & palet gelap menimpa default
+  ===================================================================== -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- =====================================================================
+       BAGIAN 1: NAVBAR (TANPA LOGO INISIAL DI ATAS)
+       Navigasi horizontal bersih di kiri & pengalih bahasa ID | EN di kanan
+  ===================================================================== -->
+  <nav class="navbar-custom" aria-label="Navigasi Utama">
+    <div class="container">
+      <div class="nav-wrapper">
+        <!-- Menu Navigasi Horizontal (Tanpa Logo / Inisial) -->
+        <ul class="nav-menu-list" id="navMenuList">
+          <li><a href="#home" class="nav-menu-link active" data-i18n="nav_home">Beranda</a></li>
+          <li><a href="#about" class="nav-menu-link" data-i18n="nav_about">Tentang Saya</a></li>
+          <li><a href="#projects" class="nav-menu-link" data-i18n="nav_projects">Proyek</a></li>
+          <li><a href="#skills" class="nav-menu-link" data-i18n="nav_skills">Keahlian</a></li>
+          <li><a href="#certificates" class="nav-menu-link" data-i18n="nav_certificates">Sertifikat</a></li>
+          <li><a href="#contact" class="nav-menu-link" data-i18n="nav_contact">Kontak</a></li>
+        </ul>
+
+        <!-- Pengalih 2 Bahasa (ID | EN) -->
+        <div class="lang-switcher" role="group" aria-label="Pilih Bahasa">
+          <button type="button" class="lang-btn active" id="btn-lang-id" onclick="setLanguage('id')">ID</button>
+          <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       BAGIAN 2: HERO SECTION
+       Kiri: Foto Profil (pp.jpeg) | Kanan: Sapaan "Selamat Datang" & Nama
+  ===================================================================== -->
+  <header id="home" class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <!-- KOLOM KIRI: Foto Profil pp.jpeg dengan Fallback SVG Gelap Otomatis -->
+        <div>
+          <div class="profile-frame">
+            <img
+              src="pp.jpeg"
+              alt="Foto Profil Fanny Arya Yusuf"
+              class="profile-img"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23100F52%22/><circle cx=%22200%22 cy=%22200%22 r=%22162%22 fill=%22%2318166D%22 stroke=%22%2377A9C7%22 stroke-width=%222%22 stroke-opacity=%220.4%22/><circle cx=%22200%22 cy=%22148%22 r=%2264%22 fill=%22%23A6D4E9%22/><path d=%22M90 350 C90 272, 310 272, 310 350%22 fill=%22%23A6D4E9%22/><text x=%22200%22 y=%22382%22 font-family=%22sans-serif%22 font-size=%2215%22 font-weight=%22bold%22 fill=%22%2377A9C7%22 text-anchor=%22middle%22>pp.jpeg</text></svg>';"
+            />
+            <div class="profile-badge">
+              <span class="status-dot"></span>
+              <span>SMKN 1 Blitar • TJKT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: Sapaan Selamat Datang & Identitas Utama -->
+        <div class="hero-content">
+          <div class="welcome-pill">
+            <!-- Ikon SVG Inline agar selalu muncul tanpa bergantung CDN -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+            <span data-i18n="hero_welcome">Selamat Datang</span>
+          </div>
+
+          <h1 class="hero-title">FANNY ARYA YUSUF</h1>
+
+          <p class="fs-5 fw-semibold text-soft mb-3" data-i18n="hero_subtitle">
+            Pelajar SMKN 1 Blitar — Teknik Jaringan Komputer dan Telekomunikasi (TJKT) & Web Enthusiast
+          </p>
+
+          <p class="text-slate mb-4" style="max-width: 580px;" data-i18n="hero_desc">
+            Membangun fondasi kuat di bidang infrastruktur jaringan komputer, administrasi server, dan pengembangan aplikasi web yang fungsional serta modern.
+          </p>
+
+          <!-- Tombol Navigasi Cepat -->
+          <div class="hero-actions">
+            <a href="#projects" class="btn-sky">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span data-i18n="hero_btn_project">Lihat Proyek Saya</span>
+            </a>
+            <a href="#contact" class="btn-ocean">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span data-i18n="hero_btn_contact">Hubungi Saya</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         BAGIAN 3: ABOUT ME (TENTANG SAYA - PELAJAR SMKN 1 BLITAR TJKT)
+    ===================================================================== -->
+    <section id="about" class="section-block">
+      <div class="container">
+        <div class="card-dark p-4 p-md-5">
+          <div class="about-grid">
+            <div>
+              <span class="section-badge" data-i18n="about_badge">Tentang Saya</span>
+              <h2 class="section-title" data-i18n="about_title">Mengenal Lebih Dekat Fanny Arya Yusuf</h2>
+              <p class="text-soft mb-3" data-i18n="about_p1">
+                Halo! Saya <strong class="text-accent">Fanny Arya Yusuf</strong>, seorang pelajar aktif di <strong class="text-accent">SMKN 1 Blitar</strong> yang menempuh pendidikan pada kompetensi keahlian <strong class="text-accent">TJKT (Teknik Jaringan Komputer dan Telekomunikasi)</strong>.
+              </p>
+              <p class="text-soft mb-0" data-i18n="about_p2">
+                Saya memiliki ketertarikan mendalam pada bagaimana perangkat saling terhubung melalui jaringan komputer serta bagaimana perangkat lunak web dibangun untuk mempermudah aktivitas sehari-hari—seperti pengembangan sistem pencatatan transaksi kasir dan konfigurasi infrastruktur jaringan.
+              </p>
+            </div>
+
+            <!-- Kotak Ringkasan Sekolah & Jurusan -->
+            <div class="info-box">
+              <div class="info-row">
+                <div class="icon-square">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                  </svg>
+                </div>
+                <div>
+                  <small class="text-slate d-block" data-i18n="about_school_label">Sekolah</small>
+                  <strong class="text-white">SMKN 1 Blitar</strong>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="icon-square">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                  </svg>
+                </div>
+                <div>
+                  <small class="text-slate d-block" data-i18n="about_major_label">Jurusan</small>
+                  <strong class="text-white">TJKT (Teknik Jaringan Komputer & Telekomunikasi)</strong>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="icon-square">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <small class="text-slate d-block" data-i18n="about_loc_label">Lokasi</small>
+                  <strong class="text-white">Blitar, Jawa Timur</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 4: PROYEK (kasir.jpeg)
+         Menampilkan proyek Aplikasi Sistem Kasir / Point of Sale (POS)
+    ===================================================================== -->
+    <section id="projects" class="section-block section-indigo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="proj_badge">Portofolio Karya</span>
+          <h2 class="section-title" data-i18n="proj_title">Proyek Yang Pernah Dibuat</h2>
+          <p class="text-slate mx-auto" style="max-width: 600px;" data-i18n="proj_subtitle">
+            Implementasi logika pemrograman dan antarmuka pengguna yang bersih untuk menyelesaikan kebutuhan nyata.
+          </p>
+        </div>
+
+        <div class="card-dark p-4 p-md-5">
+          <div class="project-grid">
+            <!-- Gambar Proyek kasir.jpeg dengan Fallback Mockup POS Gelap -->
+            <div class="project-img-box">
+              <img
+                src="kasir.jpeg"
+                alt="Aplikasi Sistem Kasir - Fanny Arya Yusuf"
+                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 640 400%22><rect width=%22640%22 height=%22400%22 fill=%22%23100F52%22/><rect x=%2232%22 y=%2228%22 width=%22576%22 height=%22344%22 rx=%2216%22 fill=%22%2318166D%22 stroke=%22%2377A9C7%22 stroke-width=%222%22 stroke-opacity=%220.45%22/><rect x=%2232%22 y=%2228%22 width=%22576%22 height=%2250%22 rx=%2216%22 fill=%22%2314376A%22/><text x=%2260%22 y=%2259%22 font-family=%22sans-serif%22 font-size=%2217%22 font-weight=%22bold%22 fill=%22%23A6D4E9%22>APLIKASI KASIR (POS) — kasir.jpeg</text><rect x=%2258%22 y=%22102%22 width=%22326%22 height=%22240%22 rx=%2212%22 fill=%22%23100F52%22 stroke=%22%2377A9C7%22 stroke-opacity=%220.35%22/><text x=%2282%22 y=%22142%22 font-family=%22sans-serif%22 font-size=%2215%22 fill=%22%23D6EAF5%22>1. Daftar Produk &amp; Harga</text><text x=%2282%22 y=%22176%22 font-family=%22sans-serif%22 font-size=%2215%22 fill=%22%23D6EAF5%22>2. Keranjang Belanja</text><text x=%2282%22 y=%22210%22 font-family=%22sans-serif%22 font-size=%2215%22 fill=%22%23D6EAF5%22>3. Hitung Kembalian Otomatis</text><rect x=%22404%22 y=%22102%22 width=%22178%22 height=%22240%22 rx=%2212%22 fill=%22%2314376A%22 stroke=%22%23A6D4E9%22 stroke-opacity=%220.6%22/><text x=%22493%22 y=%22205%22 font-family=%22sans-serif%22 font-size=%2215%22 font-weight=%22bold%22 fill=%22%23A6D4E9%22 text-anchor=%22middle%22>TOTAL BAYAR</text><text x=%22493%22 y=%22238%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22 fill=%22%23F8FAFC%22 text-anchor=%22middle%22>Rp 125.000</text></svg>';"
+              />
+            </div>
+
+            <!-- Deskripsi Aplikasi Sistem Kasir -->
+            <div>
+              <div class="d-inline-flex align-items-center gap-2 text-accent fw-semibold mb-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="21" r="1"></circle>
+                  <circle cx="20" cy="21" r="1"></circle>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span data-i18n="proj_category">Aplikasi Point of Sale (POS)</span>
+              </div>
+
+              <h3 class="fw-bold mb-3" data-i18n="proj_kasir_title">Aplikasi Sistem Kasir (Point of Sale)</h3>
+
+              <p class="text-soft mb-0" data-i18n="proj_kasir_desc">
+                Aplikasi kasir yang dirancang untuk mempermudah proses transaksi penjualan, perhitungan total belanja secara otomatis, pengelolaan daftar produk, serta pencetakan struk pembayaran dengan antarmuka yang cepat dan mudah digunakan.
+              </p>
+
+              <!-- Daftar Fitur Utama -->
+              <div class="feature-list">
+                <div class="feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6D4E9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="proj_feat_1">Perhitungan total harga & kembalian otomatis</span>
+                </div>
+                <div class="feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6D4E9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="proj_feat_2">Manajemen data barang dan stok masuk/keluar</span>
+                </div>
+                <div class="feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6D4E9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="proj_feat_3">Tampilan bersih dan responsif untuk kasir</span>
+                </div>
+              </div>
+
+              <!-- Tag Teknologi -->
+              <div class="tag-group">
+                <span class="tech-badge">HTML5 & CSS3</span>
+                <span class="tech-badge">Bootstrap 5</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">POS System</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 5: SKILL SAYA (TANPA PERSENTASE PERSEN)
+         Menampilkan kompetensi TJKT dan Web Development secara bersih
+    ===================================================================== -->
+    <section id="skills" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="skill_badge">Kompetensi Teknis</span>
+          <h2 class="section-title" data-i18n="skill_title">Keahlian & Kemampuan</h2>
+          <p class="text-slate mx-auto" style="max-width: 600px;" data-i18n="skill_subtitle">
+            Keterampilan praktis di bidang teknik jaringan komputer dan pengembangan web yang terus saya asah di SMKN 1 Blitar.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Skill 1 -->
+          <div class="skill-card">
+            <div class="icon-square">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="14" width="20" height="6" rx="2"></rect>
+                <path d="M6 14V8"></path>
+                <path d="M12 14V5"></path>
+                <path d="M18 14V8"></path>
+              </svg>
+            </div>
+            <div>
+              <h5 class="fw-bold mb-1" data-i18n="skill_1_title">Jaringan Komputer & MikroTik</h5>
+              <p class="text-slate small mb-0" data-i18n="skill_1_desc">
+                Konfigurasi dasar router, manajemen IP address, subnetting, serta pengaturan jaringan lokal (LAN/WLAN).
+              </p>
+            </div>
+          </div>
+
+          <!-- Skill 2 -->
+          <div class="skill-card">
+            <div class="icon-square">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </div>
+            <div>
+              <h5 class="fw-bold mb-1" data-i18n="skill_2_title">Administrasi Server & Linux</h5>
+              <p class="text-slate small mb-0" data-i18n="skill_2_desc">
+                Pengoperasian perintah dasar Linux CLI, manajemen hak akses file, dan konfigurasi layanan server dasar.
+              </p>
+            </div>
+          </div>
+
+          <!-- Skill 3 -->
+          <div class="skill-card">
+            <div class="icon-square">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <div>
+              <h5 class="fw-bold mb-1" data-i18n="skill_3_title">Hardware & Troubleshooting</h5>
+              <p class="text-slate small mb-0" data-i18n="skill_3_desc">
+                Perakitan perangkat komputer, instalasi sistem operasi, dan diagnosa gangguan perangkat keras maupun lunak.
+              </p>
+            </div>
+          </div>
+
+          <!-- Skill 4 -->
+          <div class="skill-card">
+            <div class="icon-square">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h5 class="fw-bold mb-1" data-i18n="skill_4_title">HTML5, CSS3 & Bootstrap</h5>
+              <p class="text-slate small mb-0" data-i18n="skill_4_desc">
+                Penyusunan struktur halaman web semantik dan tata letak responsif yang rapi di berbagai ukuran layar.
+              </p>
+            </div>
+          </div>
+
+          <!-- Skill 5 -->
+          <div class="skill-card">
+            <div class="icon-square">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <div>
+              <h5 class="fw-bold mb-1" data-i18n="skill_5_title">JavaScript Dasar & Interaktivitas</h5>
+              <p class="text-slate small mb-0" data-i18n="skill_5_desc">
+                Penerapan logika aplikasi web interaktif, manipulasi DOM, dan perhitungan transaksi otomatis.
+              </p>
+            </div>
+          </div>
+
+          <!-- Skill 6 -->
+          <div class="skill-card">
+            <div class="icon-square">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="5" r="3"></circle>
+                <circle cx="5" cy="19" r="3"></circle>
+                <circle cx="19" cy="19" r="3"></circle>
+                <line x1="10.5" y1="7.5" x2="6.5" y2="16.5"></line>
+                <line x1="13.5" y1="7.5" x2="17.5" y2="16.5"></line>
+              </svg>
+            </div>
+            <div>
+              <h5 class="fw-bold mb-1" data-i18n="skill_6_title">Instalasi & Topologi Jaringan</h5>
+              <p class="text-slate small mb-0" data-i18n="skill_6_desc">
+                Perancangan topologi jaringan, crimping kabel UTP (Straight & Cross), serta pengujian konektivitas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 6: SERTIFIKAT (sertif.jpeg)
+         Menampilkan sertifikat dengan fitur klik untuk memperbesar (Lightbox)
+    ===================================================================== -->
+    <section id="certificates" class="section-block section-indigo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="cert_badge">Pencapaian</span>
+          <h2 class="section-title" data-i18n="cert_title">Sertifikat & Penghargaan</h2>
+          <p class="text-slate mx-auto" style="max-width: 600px;" data-i18n="cert_subtitle">
+            Bukti partisipasi pelatihan, uji kompetensi, dan pengembangan diri di bidang teknologi.
+          </p>
+        </div>
+
+        <div class="cert-wrapper">
+          <div class="card-dark p-4">
+            <!-- Gambar Sertifikat sertif.jpeg (Klik untuk Lightbox) -->
+            <button type="button" class="cert-img-btn mb-3" onclick="openCertModal()" aria-label="Perbesar Sertifikat">
+              <img
+                src="sertif.jpeg"
+                alt="Sertifikat Fanny Arya Yusuf"
+                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 500%22><rect width=%22800%22 height=%22500%22 fill=%22%23100F52%22/><rect x=%2224%22 y=%2224%22 width=%22752%22 height=%22452%22 rx=%2216%22 fill=%22%2314376A%22 stroke=%22%23A6D4E9%22 stroke-width=%223%22/><rect x=%2240%22 y=%2240%22 width=%22720%22 height=%22420%22 rx=%2210%22 fill=%22none%22 stroke=%22%2377A9C7%22 stroke-width=%221.5%22 stroke-opacity=%220.45%22/><text x=%22400%22 y=%22130%22 font-family=%22sans-serif%22 font-size=%2221%22 font-weight=%22bold%22 fill=%22%23A6D4E9%22 text-anchor=%22middle%22>SERTIFIKAT KOMPETENSI / PELATIHAN</text><text x=%22400%22 y=%22238%22 font-family=%22sans-serif%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22%23F8FAFC%22 text-anchor=%22middle%22>FANNY ARYA YUSUF</text><text x=%22400%22 y=%22286%22 font-family=%22sans-serif%22 font-size=%2218%22 fill=%22%23D6EAF5%22 text-anchor=%22middle%22>SMKN 1 Blitar — Jurusan TJKT</text><text x=%22400%22 y=%22410%22 font-family=%22sans-serif%22 font-size=%2215%22 fill=%22%2377A9C7%22 text-anchor=%22middle%22>File: sertif.jpeg (Klik untuk memperbesar)</text></svg>';"
+              />
+              <div class="cert-hover-layer">
+                <span class="btn-sky rounded-pill px-4">
+                  <span data-i18n="cert_zoom">Klik untuk Memperbesar</span>
+                </span>
+              </div>
+            </button>
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 pt-1">
+              <div>
+                <h5 class="fw-bold mb-1" data-i18n="cert_card_title">Sertifikat Kompetensi & Pelatihan</h5>
+                <p class="text-slate small mb-0" data-i18n="cert_card_desc">Diberikan kepada Fanny Arya Yusuf — Pelajar SMKN 1 Blitar (TJKT)</p>
+              </div>
+              <button type="button" class="btn-ocean py-2 px-3" onclick="openCertModal()">
+                <span data-i18n="cert_btn_view">Lihat Penuh</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 7: KONTAK (EMAIL & INSTAGRAM)
+    ===================================================================== -->
+    <section id="contact" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="contact_badge">Mari Terhubung</span>
+          <h2 class="section-title" data-i18n="contact_title">Hubungi Saya</h2>
+          <p class="text-slate mx-auto" style="max-width: 580px;" data-i18n="contact_subtitle">
+            Tertarik berdiskusi seputar jaringan komputer, proyek web, atau kolaborasi lainnya? Silakan hubungi melalui kontak di bawah ini.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Kartu Kontak Email -->
+          <div class="card-dark contact-card">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-square">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <div>
+                <small class="text-slate d-block">Email</small>
+                <a href="mailto:aryayusuf556@gmail.com" class="fw-bold text-white">
+                  aryayusuf556@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 ms-auto">
+              <!-- Tombol Salin Email -->
+              <button type="button" class="btn-ocean py-2 px-3" onclick="copyEmail()" title="Salin Email">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+              <!-- Tombol Mailto -->
+              <a href="mailto:aryayusuf556@gmail.com" class="btn-sky py-2 px-3">
+                <span data-i18n="contact_send_email">Kirim</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Kartu Kontak Instagram -->
+          <div class="card-dark contact-card">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-square">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <div>
+                <small class="text-slate d-block">Instagram</small>
+                <a href="https://www.instagram.com/aryysff?avpt=MXNuNXkyNzlrYXkzag==" target="_blank" rel="noopener noreferrer" class="fw-bold text-white">
+                  @aryysff
+                </a>
+              </div>
+            </div>
+
+            <a href="https://www.instagram.com/aryysff?avpt=MXNuNXkyNzlrYXkzag==" target="_blank" rel="noopener noreferrer" class="btn-sky py-2 px-3 ms-auto">
+              <span data-i18n="contact_visit_ig">Kunjungi</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Notifikasi Salin Email (Tanpa alert) -->
+        <div id="copyFeedback" class="text-center mt-3" style="display: none;">
+          <span class="d-inline-block px-3 py-2 rounded-pill small fw-semibold" style="background-color: var(--bg-card); color: var(--accent-sky); border: 1px solid var(--accent-sky);">
+            <span data-i18n="copy_success">Alamat email aryayusuf556@gmail.com berhasil disalin!</span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       BAGIAN 8: FOOTER
+  ===================================================================== -->
+  <footer class="footer-dark">
+    <div class="container">
+      <p class="fw-bold text-white mb-1">FANNY ARYA YUSUF</p>
+      <p class="small text-slate mb-0" data-i18n="footer_text">
+        Pelajar SMKN 1 Blitar — Teknik Jaringan Komputer dan Telekomunikasi (TJKT)
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       LIGHTBOX MODAL MANDIRI UNTUK MEMPERBESAR GAMBAR SERTIFIKAT (sertif.jpeg)
+  ===================================================================== -->
+  <div id="certLightbox" class="lightbox-overlay" onclick="closeCertModal(event)" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <h5 class="fw-bold mb-0" id="lightboxTitle" data-i18n="modal_cert_title">Pratinjau Sertifikat — Fanny Arya Yusuf</h5>
+        <button type="button" class="lightbox-close" onclick="closeCertModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="p-3 text-center" style="background-color: var(--bg-main);">
+        <img
+          src="sertif.jpeg"
+          alt="Sertifikat Penuh Fanny Arya Yusuf"
+          style="max-width: 100%; max-height: 75vh; border-radius: 10px;"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 500%22><rect width=%22800%22 height=%22500%22 fill=%22%23100F52%22/><rect x=%2224%22 y=%2224%22 width=%22752%22 height=%22452%22 rx=%2216%22 fill=%22%2314376A%22 stroke=%22%23A6D4E9%22 stroke-width=%223%22/><text x=%22400%22 y=%22238%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22bold%22 fill=%22%23F8FAFC%22 text-anchor=%22middle%22>SERTIFIKAT FANNY ARYA YUSUF</text><text x=%22400%22 y=%22284%22 font-family=%22sans-serif%22 font-size=%2218%22 fill=%22%23A6D4E9%22 text-anchor=%22middle%22>Letakkan file sertif.jpeg di folder yang sama dengan index.html</text></svg>';"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       BOOTSTRAP 5.3.3 BUNDLE JAVASCRIPT (TANPA ATRIBUT INTEGRITY)
+  ===================================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- =====================================================================
+       CUSTOM JAVASCRIPT EKSTERNAL (script.js)
+       Berisi fitur 2 bahasa (ID/EN), modal sertifikat, salin email, & scrollspy
+  ===================================================================== -->
+  <script src="script.js"></script>
+</body>
+</html>
